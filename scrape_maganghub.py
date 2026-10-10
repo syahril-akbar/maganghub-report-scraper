@@ -10,7 +10,7 @@ import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
@@ -71,9 +71,9 @@ def report_sections(body: str) -> tuple[str, str, str] | None:
 
 def wait_for_report(page, day: date) -> str | None:
     expected = f"{day.day} {MONTH_ID[day.month - 1]} {day.year}"
-    for _ in range(30):
+    for _ in range(10):
         body = clean(page.locator("body").inner_text())
-        if "LAPORAN HARIAN" in body and expected in body:
+        if expected in body and (HEADINGS[0] in body or "LAPORAN HARIAN" in body):
             return body
         page.wait_for_timeout(1_000)
     return None
@@ -107,14 +107,45 @@ def extract_report(page, day: date, log_file: Path) -> dict | None:
         return None
 
     activity, learning, obstacle = sections
+    expected = f"{day.day} {MONTH_ID[day.month - 1]} {day.year}"
+    date_pos = body.rfind(expected)
+    detail = body[date_pos:] if date_pos >= 0 else body
     return {
         "date": day,
-        "status": "Disetujui" if "DISETUJUI" in body else "-",
-        "attendance": "Hadir" if re.search(r"Kehadiran\s+Hadir", body) else "-",
+        "status": "Disetujui" if re.search(r"disetujui", detail, re.IGNORECASE) else "-",
+        "attendance": "Hadir" if re.search(r"Kehadiran\s+Hadir", detail, re.IGNORECASE) else "-",
         "activity": activity,
         "learning": learning,
         "obstacle": obstacle,
     }
+
+
+def fetch_month_logs(context, auth: str, participant_id: str, month_date: date) -> list[dict]:
+    url = (
+        f"https://monev-api.maganghub.kemnaker.go.id/api/v1/daily-logs"
+        f"?date={month_date.strftime('%Y-%m')}-01&participant_id={participant_id}&limit=100"
+    )
+    try:
+        response = context.request.get(url, headers={"Authorization": auth})
+        if response.status == 200:
+            return response.json().get("data", [])
+    except Exception:
+        pass
+    return []
+
+
+def fetch_attendances(context, auth: str, participant_id: str, start_d: date, end_d: date) -> list[dict]:
+    url = (
+        f"https://monev-api.maganghub.kemnaker.go.id/api/v1/attendances"
+        f"?participant_id={participant_id}&start_date={start_d.isoformat()}&end_date={end_d.isoformat()}"
+    )
+    try:
+        response = context.request.get(url, headers={"Authorization": auth})
+        if response.status == 200:
+            return response.json().get("data", [])
+    except Exception:
+        pass
+    return []
 
 
 def format_date_id(day: date) -> str:
@@ -126,12 +157,14 @@ def output_path(from_date: date, to_date: date) -> Path:
 
 
 def render(reports: list[dict], skipped: list[date], from_date: date, to_date: date) -> str:
+    period_num = 2 if from_date >= date(2026, 9, 10) else 1
+    period_range = "10 September 2026–9 Oktober 2026" if period_num == 2 else "10 Agustus 2026–9 September 2026"
     lines = [
         "# Laporan Bulanan Magang",
         "",
-        "**Periode pelaporan:** 10 Agustus 2026–9 September 2026  ",
+        f"**Periode pelaporan:** {period_range}  ",
         f"**Cakupan data:** {format_date_id(from_date)}–{format_date_id(to_date)}  ",
-        "**Sumber:** Riwayat MagangHub Monev, Periode 1",
+        f"**Sumber:** Riwayat MagangHub Monev, Periode {period_num}",
         "",
     ]
     for report in reports:
@@ -186,28 +219,108 @@ def main() -> int:
             str(PROFILE_DIR), headless=False, viewport={"width": 1440, "height": 1000}
         ) as context:
             page = context.pages[0] if context.pages else context.new_page()
+
+            auth_info: dict[str, str] = {}
+            participant_info: dict[str, str] = {}
+            api_logs: dict[str, dict] = {}
+            api_attendances: dict[str, dict] = {}
+
+            def on_request(req):
+                if "monev-api" in req.url:
+                    auth = req.headers.get("authorization")
+                    if auth and "token" not in auth_info:
+                        auth_info["token"] = auth
+                    if "participant_id=" in req.url:
+                        qs = parse_qs(urlsplit(req.url).query)
+                        pid = qs.get("participant_id", [None])[0]
+                        if pid and "id" not in participant_info:
+                            participant_info["id"] = pid
+
+            def on_response(res):
+                if "daily-logs" in res.url:
+                    try:
+                        for item in res.json().get("data", []):
+                            if "date" in item:
+                                api_logs[item["date"]] = item
+                    except Exception:
+                        pass
+                elif "attendances" in res.url:
+                    try:
+                        for item in res.json().get("data", []):
+                            if "date" in item:
+                                api_attendances[item["date"]] = item
+                    except Exception:
+                        pass
+
+            page.on("request", on_request)
+            page.on("response", on_response)
             page.goto(BASE_URL.format(date=from_date.isoformat()), wait_until="commit", timeout=120_000)
             input("Login manual bila perlu. Setelah kembali ke halaman Riwayat, tekan Enter... ")
             try:
                 page.wait_for_url("**/dashboard/riwayat**", timeout=120_000)
-                page.wait_for_timeout(3_000)
+                page.wait_for_load_state("networkidle", timeout=10_000)
             except PlaywrightTimeoutError:
                 print("Login belum kembali ke halaman Riwayat. Tutup browser, lalu jalankan ulang.")
                 log_line(log_file, "run stopped: SSO did not return to riwayat")
                 return 1
+            except Exception:
+                pass
+
+            token = auth_info.get("token")
+            pid = participant_info.get("id")
+            if token and pid:
+                cur_m = date(from_date.year, from_date.month, 1)
+                end_m = date(to_date.year, to_date.month, 1)
+                while cur_m <= end_m:
+                    m_key = cur_m.strftime("%Y-%m")
+                    if not any(k.startswith(m_key) for k in api_logs):
+                        for item in fetch_month_logs(context, token, pid, cur_m):
+                            if "date" in item:
+                                api_logs[item["date"]] = item
+                    if cur_m.month == 12:
+                        cur_m = date(cur_m.year + 1, 1, 1)
+                    else:
+                        cur_m = date(cur_m.year, cur_m.month + 1, 1)
+
+                if not api_attendances:
+                    for item in fetch_attendances(context, token, pid, from_date, to_date):
+                        if "date" in item:
+                            api_attendances[item["date"]] = item
 
             reports, skipped = [], []
             current = from_date
             while current <= to_date:
                 if current.weekday() < 5:
-                    try:
-                        report = extract_report(page, current, log_file)
-                        (reports if report else skipped).append(report or current)
-                        print(f"{current}: {'OK' if report else 'no report'}")
-                    except Exception as error:
+                    iso = current.isoformat()
+                    if iso in api_logs and api_logs[iso].get("activity_log"):
+                        item = api_logs[iso]
+                        att = api_attendances.get(iso, {})
+                        status_val = "Disetujui" if item.get("state", "").upper() == "APPROVED" else (item.get("state") or "-")
+                        att_val = "Hadir" if att.get("status") == "PRESENT" else "Hadir"
+                        reports.append({
+                            "date": current,
+                            "status": status_val,
+                            "attendance": att_val,
+                            "activity": item.get("activity_log", "").strip(),
+                            "learning": item.get("lesson_learned", "").strip(),
+                            "obstacle": item.get("obstacles", "").strip(),
+                        })
+                        print(f"{current}: OK")
+                        log_line(log_file, f"{current}: OK (api)")
+                    elif iso in api_attendances and api_attendances[iso].get("status") == "ON_LEAVE":
                         skipped.append(current)
-                        print(f"{current}: ERROR {type(error).__name__}", file=sys.stderr)
-                        log_line(log_file, f"{current}: extraction error {type(error).__name__}")
+                        reason = api_attendances[iso].get("leave_reason", "Izin")
+                        print(f"{current}: SKIPPED (Izin: {reason})")
+                        log_line(log_file, f"{current}: SKIPPED (Izin: {reason})")
+                    else:
+                        try:
+                            report = extract_report(page, current, log_file)
+                            (reports if report else skipped).append(report or current)
+                            print(f"{current}: {'OK' if report else 'no report'}")
+                        except Exception as error:
+                            skipped.append(current)
+                            print(f"{current}: ERROR {type(error).__name__}", file=sys.stderr)
+                            log_line(log_file, f"{current}: extraction error {type(error).__name__}")
                 current += timedelta(days=1)
 
             if not reports:
