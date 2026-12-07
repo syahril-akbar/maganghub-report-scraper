@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview Materi Presentasi Evaluasi Magang Periode 2 (2026-09-10 s/d 2026-10-09)</title>
+<style>
+  :root {
+    --brand-blue: #0B3D91;
+    --brand-dark: #002255;
+    --pu-yellow: #F59E0B;
+    --pu-yellow-hover: #D97706;
+    --surface-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--surface-bg);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+  header {
+    background: var(--brand-blue);
+    color: #fff;
+    padding: 16px 24px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-title h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .header-title p {
+    font-size: 0.8rem;
+    color: #BFDBFE;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover {
+    background: rgba(255,255,255,0.25);
+  }
+  .tab-btn.active {
+    background: var(--pu-yellow);
+    color: #000;
+    border-color: var(--pu-yellow);
+    font-weight: 700;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+  .deck-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    background: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    background: var(--brand-blue);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ctrl-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .slide-counter {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--brand-blue);
+  }
+  .slide-card {
+    display: none;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+  .slide-card.active {
+    display: block;
+  }
+  .slide-header {
+    background: #F1F5F9;
+    padding: 16px 24px;
+    border-bottom: 2px solid var(--pu-yellow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .slide-header-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--brand-blue);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .slide-header-file {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .slide-body {
+    padding: 28px;
+  }
+  .slide-h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--brand-dark);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  .slide-h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brand-blue);
+    margin: 18px 0 10px 0;
+  }
+  .slide-p {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  .mainlist {
+    margin: 10px 0 16px 20px;
+    font-size: 0.92rem;
+  }
+  .mainlist > li {
+    margin-bottom: 8px;
+    color: #1E293B;
+  }
+  .sublist {
+    margin: 6px 0 8px 20px;
+    list-style-type: circle;
+  }
+  .sublist > li {
+    margin-bottom: 4px;
+    color: #475569;
+  }
+  strong { color: #0F172A; font-weight: 600; }
+  code {
+    background: #F1F5F9;
+    color: #B91C1C;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-family: Consolas, monospace;
+  }
+  .slide-hr {
+    border: none;
+    border-top: 2px dashed #CBD5E1;
+    margin: 24px 0;
+  }
+  /* Table Styles */
+  .table-wrapper {
+    margin: 16px 0 20px 0;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  }
+  .slide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    text-align: left;
+    background: #FFFFFF;
+  }
+  .slide-table th {
+    background: #0B3D91;
+    color: #FFFFFF;
+    padding: 10px 14px;
+    font-weight: 600;
+    border-bottom: 2px solid #F59E0B;
+    white-space: nowrap;
+  }
+  .slide-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #E2E8F0;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  .slide-table tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+  .slide-table tr:hover td {
+    background: #F1F5F9;
+  }
+
+  /* Grid for side-by-side screenshots */
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+    gap: 16px;
+    margin: 16px 0 20px 0;
+  }
+  .img-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .img-card .img-box {
+    margin: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .img-card .img-box img {
+    max-height: 380px;
+    width: 100%;
+    object-fit: contain;
+    background: #0B1329;
+  }
+  .img-card .subcaption {
+    margin: 6px 0 0 0;
+    font-size: 0.8rem;
+    color: #64748B;
+  }
+
+  .img-box {
+    margin: 20px 0 6px 0;
+    background: #0F172A;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #CBD5E1;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+    text-align: center;
+  }
+  .img-box img {
+    max-width: 100%;
+    max-height: 560px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+  .img-caption {
+    display: block;
+    background: #1E293B;
+    color: #F8FAFC;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    text-align: left;
+  }
+  .subcaption {
+    font-size: 0.82rem;
+    color: #64748B;
+    font-style: italic;
+    margin-bottom: 16px;
+    padding-left: 4px;
+  }
+  .notes-section {
+    background: #FFFBEB;
+    border-top: 2px solid var(--pu-yellow);
+    padding: 20px 28px;
+  }
+  .notes-header {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #92400E;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .notes-content {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #451A03;
+    white-space: pre-line;
+  }
+  .keyboard-hint {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="header-title">
+      <h1>Kementerian PU — Balai Pengembangan Kompetensi Wilayah VIII Makassar</h1>
+      <p>Pratinjau Materi Presentasi Evaluasi Magang Periode 2 (10 Sept – 09 Okt 2026)</p>
+    </div>
+    <nav class="nav-tabs" id="tabNav">
+      <button class="tab-btn active" onclick="showSlide(0)">1. Sampul</button>
+<button class="tab-btn" onclick="showSlide(1)">2. Dashboard Admin Cms</button>
+<button class="tab-btn" onclick="showSlide(2)">3. Modul Artikel Dan Feed Instagram</button>
+<button class="tab-btn" onclick="showSlide(3)">4. Tv Media Digital Signage</button>
+<button class="tab-btn" onclick="showSlide(4)">5. Linktree Tautan Kegiatan</button>
+<button class="tab-btn" onclick="showSlide(5)">6. Penugasan Khusus Infrastruktur Server</button>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="deck-controls">
+    <div class="btn-group">
+      <button class="ctrl-btn" id="prevBtn" onclick="prevSlide()">◀ Sebelumnya</button>
+      <button class="ctrl-btn" id="nextBtn" onclick="nextSlide()">Berikutnya ▶</button>
+    </div>
+    <div class="slide-counter" id="slideCounter">Slide 1 dari 6</div>
+    <div>
+      <button class="ctrl-btn" style="background:#475569;" onclick="toggleNotes()">Toggle Catatan Presenter</button>
+    </div>
+  </div>
+
+  <div id="deckContainer">
+    
+    <div class="slide-card active" id="slide-0">
+      <div class="slide-header">
+        <span class="slide-header-badge">Slide 1 dari 6</span>
+        <span class="slide-header-file">01-sampul.md</span>
+      </div>
+      <div class="slide-body">
+        <h1 class="slide-h1">Monthly Report — Periode 2</h1>
+<h2 class="slide-h2">Pengembangan Fitur CMS &amp; Sistem Informasi Publik SiDAENG</h2>
+<p class="slide-p"><strong>Balai Pengembangan Kompetensi PU Wilayah VIII Makassar</strong></p>
+<p class="slide-p"><em>Kementerian Pekerjaan Umum</em></p>
+<p class="slide-p"><em>Periode: 10 September – 09 Oktober 2026 • Program Magang Nasional</em></p>
+      </div>
+      
+    <div class="notes-section">
+      <div class="notes-header">🎤 Catatan Presenter (Naskah Kedinasan)</div>
+      <div class="notes-content">Selamat pagi Bapak, Ibu, dan teman-teman sekalian yang saya hormati. Terima kasih atas waktu, arahan, dan kesempatan yang kembali diberikan kepada saya hari ini.
+
+Pada kesempatan kali ini, saya akan memaparkan Laporan Bulanan Magang Periode ke-2 untuk rentang waktu 10 September hingga 09 Oktober 2026 di Balai Pengembangan Kompetensi PU Wilayah VIII Makassar.
+
+Jika pada laporan bulan pertama sebelumnya kita berfokus pada tahapan inisiasi, kajian kebutuhan, serta penyusunan purwarupa antarmuka, maka pada periode kedua ini seluruh fokus penugasan telah masuk ke tahap realisasi konkret. Saya telah membangun, menyempurnakan, dan menguji modul-modul utama pada Content Management System atau CMS portal SiDAENG—mulai dari pengelolaan publikasi kegiatan yang terintegrasi media sosial, media informasi digital signage lobi, direktori tautan kegiatan terpadu—hingga penugasan khusus strategis dalam penguatan infrastruktur server serta dukungan ekosistem digital kedinasan Balai.
+
+Mari kita masuk ke slide berikutnya untuk melihat gerbang autentikasi, dashboard pusat kendali, serta tata kelola peran pengguna (RBAC) pada CMS SiDAENG.</div>
+    </div>
+    
+    </div>
+    
+
+    <div class="slide-card" id="slide-1">
+      <div class="slide-header">
+        <span class="slide-header-badge">Slide 2 dari 6</span>
+        <span class="slide-header-file">02-dashboard-admin-cms.md</span>
+      </div>
+      <div class="slide-body">
+        <h1 class="slide-h1">Dashboard Utama &amp; Tata Kelola Hak Akses Pengguna (RBAC)</h1>
+<h2 class="slide-h2">Pusat Kendali, Autentikasi Terpadu, dan Hirarki Peran Kedinasan</h2>
+<ul class="mainlist">
+<li><strong>Pintu Masuk Terpadu Administrator (Gerbang Autentikasi <code>/login</code>):</strong></li>
+<ul class="sublist">
+<li>Gerbang masuk tunggal resmi berstandar visual Kementerian PU (<em>split-screen layout</em> responsif).</li>
+<li>Dilengkapi sistem proteksi session cookie terenkripsi (<code>SESSION_SECURE_COOKIE</code>), token CSRF, <em>rate limiting / throttling</em> pencegah brute-force, dan toggle visibilitas sandi.</li>
+</ul>
+<li><strong>Pusat Kendali Beranda Dashboard &amp; Navigasi Terstruktur (<code>/admin</code>):</strong></li>
+<ul class="sublist">
+<li>Penyajian seketika metrik operasional harian: postingan berita (draf vs terbit), dokumen regulasi, agenda pelatihan, album galeri, hero banner, serta status linktree aktif.</li>
+<li>Bilah utilitas cerdas (<em>topbar</em>): pencarian cepat (<em>quick search Ctrl+K</em>), sakelar mode gelap/terang, dan tombol peninjauan langsung situs publik.</li>
+<li>Struktur menu navigasi 4 kluster kedinasan: <strong>Konten</strong> (Warta, Galeri, TV Media), <strong>Struktur &amp; Interaksi</strong> (Menu, FAQ, Helpdesk, Linktree), <strong>Portal</strong> (Aplikasi &amp; Health Check), serta <strong>Sistem</strong> (Profil Balai, Log Audit, Manajemen Pengguna).</li>
+</ul>
+<li><strong>Arsitektur Matriks Hak Akses Berjenjang (<em>Role-Based Access Control / RBAC</em>):</strong></li>
+<ul class="sublist">
+<li>Mengintegrasikan Spatie Laravel Permission dan <em>Laravel Authorization Policies</em> untuk menjamin integritas data, kepatuhan birokrasi, dan akuntabilitas audit:</li>
+</ul>
+</ul>
+<div class="table-wrapper"><table class="slide-table">
+<thead><tr><th>Peran (Role)</th><th>Ruang Lingkup Otoritas</th><th>Fitur Eksklusif &amp; Batasan Keamanan</th></tr></thead><tbody>
+<tr><td><strong>Super Admin (<code>super_admin</code>)</strong></td><td>Tata kelola teknis &amp; konfigurasi global</td><td>Bypass seluruh policy, kelola settings, audit log, kebal penghapusan (<em>lockout prevention</em>)</td></tr>
+<tr><td><strong>Administrator (<code>admin</code>)</strong></td><td>Pengelolaan operasional modul CMS</td><td>Manajemen penuh warta, tv signage, linktree, buku tamu, &amp; akun staf (dilarang ubah Super Admin)</td></tr>
+<tr><td><strong>Editor (<code>editor</code>)</strong></td><td>Kurasi editorial &amp; peninjauan warta</td><td>Validasi, revisi, dan publikasi artikel serta galeri foto (tanpa akses akun &amp; sistem)</td></tr>
+<tr><td><strong>Author (<code>author</code>)</strong></td><td>Penyusunan konten &amp; naskah berita</td><td>Input draf warta kegiatan balai dan usulan materi pelatihan</td></tr>
+</tbody></table></div>
+<h2 class="slide-h2">Bukti Visual Implementasi Riil</h2>
+<div class="img-grid">
+<div class="img-card"><div class="img-box"><a href="screenshots/00-admin-login.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/00-admin-login.png" alt="Pintu Masuk Terpadu Autentikasi Administrator SiDAENG" loading="lazy"></a><span class="img-caption">Pintu Masuk Terpadu Autentikasi Administrator SiDAENG</span></div>
+<p class="subcaption">Tangkapan layar faktual gerbang masuk terpadu /login: tata letak split-screen resmi PU, sistem proteksi session cookie, validasi email dan kata sandi</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/01-admin-dashboard.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/01-admin-dashboard.png" alt="Dashboard Utama Admin CMS SiDAENG" loading="lazy"></a><span class="img-caption">Dashboard Utama Admin CMS SiDAENG</span></div>
+<p class="subcaption">Tangkapan layar faktual antarmuka Dashboard Admin CMS SiDAENG: struktur sidebar lengkap 4 kluster, bilah navigasi atas, kartu statistik publikasi, dan widget ringkasan</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/01-admin-users-roles-matrix.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/01-admin-users-roles-matrix.png" alt="Matriks Hak Akses dan Manajemen Pengguna CMS SiDAENG" loading="lazy"></a><span class="img-caption">Matriks Hak Akses dan Manajemen Pengguna CMS SiDAENG</span></div>
+<p class="subcaption">Tangkapan layar faktual modul /admin/users: tabel daftar pengguna lengkap dengan badge status peran Spatie Permission, filter pencarian hirarki wewenang, dan indikator proteksi akun</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/01-admin-users-create-role-assign.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/01-admin-users-create-role-assign.png" alt="Formulir Penugasan Peran Pengguna Baru" loading="lazy"></a><span class="img-caption">Formulir Penugasan Peran Pengguna Baru</span></div>
+<p class="subcaption">Tangkapan layar faktual formulir /admin/users/create: antarmuka pemilihan peran pengguna baru dengan panel penjelasan hak akses dan validasi wewenang hirarkis</p></div>
+</div>
+      </div>
+      
+    <div class="notes-section">
+      <div class="notes-header">🎤 Catatan Presenter (Naskah Kedinasan)</div>
+      <div class="notes-content">Bapak, Ibu, dan teman-teman sekalian yang saya hormati, pondasi utama dari keamanan dan keandalan tata kelola portal SiDAENG terletak pada arsitektur autentikasi terpusat dan manajemen hak akses pengguna berbasis peran atau Role-Based Access Control.
+
+Pada layar pertama, kita dapat menyaksikan Pintu Masuk Terpadu Administrator di rute /login. Halaman ini dirancang menggunakan standar desain modern Kementerian PU berformat split-screen responsif. Dari sisi rekayasa keamanan, gerbang ini telah dilengkapi proteksi secure cookie, validasi token CSRF, serta pembatasan laju percobaan akses untuk mencegah ancaman brute-force.
+
+Setelah kredensial terverifikasi, pengguna diarahkan ke beranda Dashboard Utama. Di sinilah pusat kendali operasional harian berada. Staf pengelola langsung disajikan kartu statistik realtime—mencakup status postingan feed, berkas dokumen publik, agenda diklat mendatang, galeri foto, hingga status linktree aktif. Di sisi kiri, sidebar terorganisir rapi dalam empat kluster kerja: Kelompok Konten, Struktur &amp; Interaksi, Portal, serta Kelompok Sistem. Bilah atas atau topbar juga dilengkapi utilitas cerdas seperti pencarian cepat, toggle mode gelap/terang, dan tombol peninjauan langsung situs publik.
+
+Hal mendasar yang ingin saya garis bawahi pada periode ini adalah implementasi Matriks Hak Akses Berjenjang pada modul Manajemen Pengguna. Sistem ini membagi wewenang ke dalam empat peran kedinasan yang sangat terukur:
+Pertama, Super Admin, memegang otoritas penuh atas konfigurasi teknis sistem, log audit, dan pengaturan global, dengan mekanisme pengamanan anti-lockout sehingga akun ini kebal dari penghapusan.
+Kedua, Administrator, bertindak sebagai pengelola operasional seluruh modul konten dan staf teknis, namun secara tegas dibatasi oleh policy agar tidak dapat menyentuh atau menghapus akun Super Admin.
+Ketiga, Editor, bertugas mengurasi naskah artikel, kategori, dan dokumentasi foto sebelum dipublikasikan ke masyarakat.
+Dan keempat, Author, yaitu staf pembuat draf materi berita kegiatan balai.
+
+Dengan pembagian peran dan pembatasan wewenang yang rigid ini, keamanan data balai terjamin, integritas alur kerja operasional terjaga, dan akuntabilitas setiap petugas dapat diaudit secara transparan. Dari fondasi tata kelola yang kokoh ini, perkenankan saya melanjutkan pemaparan ke modul-modul fungsional yang telah saya tuntaskan, dimulai dari pengelolaan artikel postingan dan integrasi feed media sosial.</div>
+    </div>
+    
+    </div>
+    
+
+    <div class="slide-card" id="slide-2">
+      <div class="slide-header">
+        <span class="slide-header-badge">Slide 3 dari 6</span>
+        <span class="slide-header-file">03-modul-artikel-dan-feed-instagram.md</span>
+      </div>
+      <div class="slide-body">
+        <h1 class="slide-h1">Modul Publikasi Postingan Berita &amp; Feed Gaya Instagram</h1>
+<h2 class="slide-h2">Otomasi Alur Publikasi dari Media Sosial (`/admin/articles`)</h2>
+<ul class="mainlist">
+<li><strong>Tabel Manajemen &amp; Filter Cepat Postingan:</strong></li>
+<ul class="sublist">
+<li>Penyaringan berbasis status publikasi (<em>Semua Status</em>, <em>Terbit</em>, <em>Draf</em>) dan kategori berita.</li>
+<li>Tab cakupan (<em>Semua Postingan</em> vs <em>Postingan Saya</em>) untuk kemudahan kurasi antar-kontributor.</li>
+<li>Fitur pencarian multi-kolom instan yang memindai judul berita, cuplikan narasi, nama lokasi, dan slug URL.</li>
+</ul>
+<li><strong>Penarik Konten Otomatis dari Instagram (<em>Instagram Scraper Engine</em>):</strong></li>
+<ul class="sublist">
+<li>Staf cukup menempelkan tautan URL postingan feed atau reels Instagram resmi (<code>https://www.instagram.com/p/...</code> atau <code>/reel/...</code>).</li>
+<li>Tombol <strong>⚡ Tarik Otomatis</strong> menyerap seluruh aset secara mandiri: mengunduh foto berseri (<em>carousel</em>), berkas video, tanggal terbit, teks narasi lengkap, serta menentukan rasio aspek secara otomatis tanpa entri manual.</li>
+<li>Tersedia tombol utilitas <strong>Periksa &amp; Update Tools</strong> untuk memvalidasi keandalan scraper backend.</li>
+</ul>
+<li><strong>Penyesuaian 4 Format Rasio Aspek &amp; Pemotong Gambar (<em>Image Cropper</em>):</strong></li>
+<ul class="sublist">
+<li>Pilihan rasio instan: <strong>4:5 Feed IG (Potret)</strong>, <strong>9:16 Reels IG (Vertikal)</strong>, <strong>1:1 Persegi (Square)</strong>, dan <strong>16:9 Lanskap (Widescreen)</strong>.</li>
+<li>Terintegrasi modul pemotong foto (<em>Cropper canvas modal</em>) dengan kendali rotasi, zoom, geser, dan kunci aspek rasio agar materi visual kedinasan tidak terpotong saat dipublikasikan.</li>
+</ul>
+<li><strong>Editor Narasi, Rekomendasi Tagar, &amp; Sematan Prioritas (<em>Pin</em>):</strong></li>
+<ul class="sublist">
+<li>Kotak penulisan caption terhubung dengan tombol pintas rekomendasi tagar resmi (#Bapekom8, #KemenPU, #PelatihanPU, #Makassar, #SigapMembangunNegeri, #SDMTerkemuka).</li>
+<li>Kolom penetapan lokasi kegiatan, multi-kategori, dan sakelar status (<em>Publikasikan Langsung</em> / <em>Simpan Draf</em>).</li>
+<li>Opsi <strong>Pin Postingan di Beranda (Headline)</strong> untuk menyematkan maklumat penting pimpinan agar selalu berada di posisi terdepan.</li>
+</ul>
+<li><strong>Pratinjau Interaktif Layar Ponsel (<em>Live Smartphone Preview</em>):</strong></li>
+<ul class="sublist">
+<li>Panel simulasi ponsel di sisi kanan formulir yang memperlihatkan hasil akhir tata letak secara seketika (<em>real-time</em>).</li>
+<li>Dilengkapi tombol sakelar tampilan visual <strong>Fit Utuh</strong> vs <strong>Penuh (Cover)</strong> untuk memastikan kesempurnaan presentasi visual sebelum disimpan.</li>
+</ul>
+</ul>
+<h2 class="slide-h2">Dokumentasi Tampilan Sub-Fitur Faktual</h2>
+<div class="img-grid">
+<div class="img-card"><div class="img-box"><a href="screenshots/02-admin-articles-list.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/02-admin-articles-list.png" alt="Tabel Manajemen dan Filter Postingan Admin" loading="lazy"></a><span class="img-caption">Tabel Manajemen dan Filter Postingan Admin</span></div>
+<p class="subcaption">Sub-Fitur 1: Tabel pengelolaan postingan `/admin/articles` dengan bilah pencarian, filter status terbit/draf, filter kategori, dan rekap jumlah data</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/03-admin-articles-create-form.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/03-admin-articles-create-form.png" alt="Formulir Penarik Otomatis Instagram dan Smartphone Preview" loading="lazy"></a><span class="img-caption">Formulir Penarik Otomatis Instagram dan Smartphone Preview</span></div>
+<p class="subcaption">Sub-Fitur 2 &amp; 3: Formulir pembuatan postingan `/admin/articles/create` dilengkapi mesin impor URL Instagram otomatis, selektor aspek rasio 4:5/9:16/1:1/16:9, rekomendasi tagar, dan Live Smartphone Preview interaktif</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/feed-instagram-public.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/feed-instagram-public.png" alt="Tampilan Publik Feed Instagram SiDAENG" loading="lazy"></a><span class="img-caption">Tampilan Publik Feed Instagram SiDAENG</span></div>
+<p class="subcaption">Sub-Fitur 4: Tampilan feed galeri kegiatan responsif 3-kolom pada portal publik SiDAENG yang diserap langsung oleh masyarakat</p></div>
+</div>
+      </div>
+      
+    <div class="notes-section">
+      <div class="notes-header">🎤 Catatan Presenter (Naskah Kedinasan)</div>
+      <div class="notes-content">Bapak, Ibu, dan teman-teman sekalian yang saya hormati, modul spesifik pertama yang saya kembangkan secara mendalam adalah pengelolaan publikasi warta dan kegiatan kedinasan melalui menu admin articles.
+
+Dalam operasional kehumasan balai, kendala yang sering terjadi adalah lambatnya pembaruan berita di website resmi karena staf harus memindahkan konten satu per satu dari media sosial ke CMS. Untuk mengatasi kendala ini, saya merancang dan mengimplementasikan serangkaian sub-fitur otomasi yang saling terintegrasi:
+
+Sub-fitur pertama adalah Tabel Manajemen Postingan dengan sistem pencarian dan filter cepat berdasarkan status terbit, draf, maupun kategori kegiatan. Di sini petugas dapat memantau seluruh artikel balai secara terorganisir.
+
+Sub-fitur kedua adalah Mesin Penarik Otomatis Instagram. Pengelola hanya perlu menempelkan satu tautan URL postingan feed atau reels Instagram resmi Balai ke dalam kolom yang tersedia, lalu menekan tombol Tarik Otomatis. Sistem secara mandiri akan mengunduh seluruh album foto carousel, media video, narasi kegiatan, tanggal rilis, hingga lokasi kegiatan dalam hitungan detik.
+
+Sub-fitur ketiga adalah Format Aspek Rasio dan Pemotong Gambar Terpadu. Kami menyediakan empat standar rasio tampilan: 4 banding 5 untuk feed potret, 9 banding 16 untuk reels vertikal, 1 banding 1 untuk persegi, dan 16 banding 9 untuk layar lebar, lengkap dengan alat pemotong foto Cropper berbasis peramban agar tidak ada bagian penting infografis yang terpotong.
+
+Sub-fitur keempat mencakup editor caption yang telah dilengkapi tombol rekomendasi tagar kedinasan Kementerian PU, opsi penetapan draf atau terbit, serta fitur sematan pin prioritas di halaman depan. Dan sub-fitur kelima adalah Live Smartphone Preview di sisi kanan formulir, sehingga staf dapat melihat persis bagaimana postingan tersebut akan tampil di layar ponsel masyarakat bahkan sebelum tombol simpan ditekan.
+
+Hasil akhirnya dapat kita lihat pada tangkapan layar publik feed 3-kolom di portal SiDAENG yang sangat modern, ringan, dan nyaman diakses oleh seluruh aparatur sipil negara maupun masyarakat umum.</div>
+    </div>
+    
+    </div>
+    
+
+    <div class="slide-card" id="slide-3">
+      <div class="slide-header">
+        <span class="slide-header-badge">Slide 4 dari 6</span>
+        <span class="slide-header-file">04-tv-media-digital-signage.md</span>
+      </div>
+      <div class="slide-body">
+        <h1 class="slide-h1">Modul TV Media Digital Signage</h1>
+<h2 class="slide-h2">Media Informasi Display Lobi Terpadu (`/admin/tv-media`)</h2>
+<ul class="mainlist">
+<li><strong>Pilihan Fleksibel Tata Letak Layar (<em>Display Layout Mode</em>):</strong></li>
+<ul class="sublist">
+<li><strong>Split-Screen (Multi-Panel) 68% : 32%:</strong> Format standar lobi kantor yang menampilkan pemutar video utama di sebelah kiri (68%) berdampingan dengan rotasi widget agenda dan infografis di sebelah kanan (32%).</li>
+<li><strong>Fullscreen Video (100% Layar):</strong> Menampilkan video atau siaran penting secara penuh tanpa distraksi panel samping.</li>
+<li><strong>Slide Banner &amp; Infografis:</strong> Bergantian menampilkan materi poster kedinasan secara otomatis.</li>
+</ul>
+<li><strong>Dukungan Multi-Sumber Media &amp; Kebijakan Audio Cerdas:</strong></li>
+<ul class="sublist">
+<li>Mendukung video <strong>YouTube</strong> (video satuan, playlist, atau siaran live), <strong>Google Drive Video</strong> dengan <em>seamless auto-loop</em>, <strong>Live Stream Webcast HLS (.m3u8)</strong>, serta file <strong>Video MP4 Lokal</strong>.</li>
+<li>Opsi <em>Mute Suara</em> bawaan untuk memenuhi kebijakan autoplay peramban modern (<em>browser autoplay security policy</em>).</li>
+</ul>
+<li><strong>Header Kustom &amp; Jam Digital Terintegrasi:</strong></li>
+<ul class="sublist">
+<li>Teks sambutan instansi, sub-judul SiDAENG, serta penunjuk jam dan tanggal digital real-time berstandar Waktu Indonesia Tengah (WITA).</li>
+</ul>
+<li><strong>Panel Dinamis Samping (<em>Sidebar Widget</em>) &amp; Teks Berjalan (<em>Running Text</em>):</strong></li>
+<ul class="sublist">
+<li>Widget agenda pelatihan aktif dengan durasi rotasi otomatis yang dapat dikonfigurasi (default 12 detik).</li>
+<li>Teks berjalan (<em>News Ticker</em>) di bagian bawah layar yang menggabungkan pesan khusus balai dengan warta portal website, dilengkapi kendali kecepatan laju (lambat/sedang/cepat).</li>
+</ul>
+<li><strong>Sinkronisasi Otomatis Tanpa Sentuh (<em>Smart Heartbeat 30 Detik</em>):</strong></li>
+<ul class="sublist">
+<li>Layar display TV di lobi melakukan pengecekan berkala (<em>polling</em>) setiap 30 detik ke server. Begitu pengelola memperbarui data di admin, layar TV langsung menyesuaikan tayangan secara otomatis tanpa perlu restart browser atau sentuhan manual pada perangkat TV.</li>
+</ul>
+<li><strong>Jadwal Shalat Digital Hisab Kemenag &amp; Redam Suara Adzan (<em>Auto-Mute</em>):</strong></li>
+<ul class="sublist">
+<li>Perhitungan waktu shalat digital berbasis hisab astronomi koordinat Kota Makassar (-5.1477, 119.4327) dengan koreksi waktu ihtiyat (+2 menit).</li>
+<li>Penanda waktu shalat di header dan sidebar, dilengkapi fitur peredam suara video otomatis (<em>auto-mute</em>) selama 10 menit saat kumandang adzan tiba.</li>
+</ul>
+<li><strong>Penjadwalan Siaran &amp; Mode Siaga Hemat Daya (<em>Power Saving Schedule</em>):</strong></li>
+<ul class="sublist">
+<li>Pengaturan jam operasional siaran (07.30 - 17.00 WITA) yang secara otomatis beralih ke mode siaga jam di luar jam kantor guna memperpanjang usia pakai panel monitor TV lobi.</li>
+</ul>
+</ul>
+<h2 class="slide-h2">Dokumentasi Tampilan Sub-Fitur Faktual</h2>
+<div class="img-grid">
+<div class="img-card"><div class="img-box"><a href="screenshots/04-admin-tv-media-config.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/04-admin-tv-media-config.png" alt="Panel Konfigurasi TV Media Bagian Atas" loading="lazy"></a><span class="img-caption">Panel Konfigurasi TV Media Bagian Atas</span></div>
+<p class="subcaption">Sub-Fitur 1 &amp; 2: Panel admin `/admin/tv-media` untuk konfigurasi layout Split-Screen 68:32/Fullscreen, integrasi multi-sumber YouTube/Drive/HLS/MP4, audio policy, dan kustomisasi header</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/04-admin-tv-media-prayer-schedule.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/04-admin-tv-media-prayer-schedule.png" alt="Panel Jadwal Shalat Digital dan Heartbeat TV" loading="lazy"></a><span class="img-caption">Panel Jadwal Shalat Digital dan Heartbeat TV</span></div>
+<p class="subcaption">Sub-Fitur 3 &amp; 4: Pengaturan hisab jadwal shalat astronomi Kemenag WITA, Smart Heartbeat 30 detik auto-sync, auto-mute adzan, dan jam operasional siaran hemat daya</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/tv-media-public.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/tv-media-public.png" alt="Tampilan Siaran TV Media Digital Signage" loading="lazy"></a><span class="img-caption">Tampilan Siaran TV Media Digital Signage</span></div>
+<p class="subcaption">Sub-Fitur 5: Tampilan layar siaran live di `/tv-media` lobi kantor: video split-screen, agenda pelatihan, news ticker bergerak, dan waktu shalat WITA</p></div>
+</div>
+      </div>
+      
+    <div class="notes-section">
+      <div class="notes-header">🎤 Catatan Presenter (Naskah Kedinasan)</div>
+      <div class="notes-content">Bapak, Ibu, dan teman-teman sekalian yang saya hormati, inovasi kedua yang saya bangun secara menyeluruh adalah modul TV Media Digital Signage yang dikhususkan untuk layar monitor informasi publik di lobi dan area tunggu kantor Balai.
+
+Tantangan utama yang kami selesaikan pada modul ini adalah menghilangkan ketergantungan kantor terhadap software digital signage pihak ketiga yang berbayar atau rumit dioperasikan. Di dalam panel admin `/admin/tv-media`, saya membangun sistem konfigurasi yang sangat lengkap dan fleksibel:
+
+Sub-fitur pertama adalah Pilihan Tata Letak Layar. Admin dapat memilih mode Split-Screen 68 banding 32 yang membagi layar menjadi video utama dan panel samping warta, atau beralih ke Fullscreen Video 100 persen saat ada pemutaran film dokumenter penting.
+
+Sub-fitur kedua adalah Multi-Sumber Media dan Audio Policy. Sistem mampu memutar siaran dari YouTube, Google Drive dengan perulangan otomatis tanpa jeda, siaran langsung streaming HLS m3u8, maupun video MP4 yang diunggah ke server lokal. Fitur mute audio otomatis memastikan pemutaran video langsung berjalan tanpa terblokir oleh kebijakan autoplay peramban.
+
+Sub-fitur ketiga adalah Panel Samping Agenda dan Teks Berjalan. Admin dapat menampilkan hingga belasan agenda pelatihan terkini dengan rotasi otomatis per 12 detik, didukung running text di bagian bawah layar yang menggabungkan pesan dinas dan warta website.
+
+Sub-fitur keempat yang sangat penting secara operasional adalah Smart Heartbeat 30 Detik. Layar TV di lobi secara mandiri memeriksa pembaruan data setiap 30 detik. Jadi ketika staf humas mengubah video atau teks dari ruang kerjanya, tampilan TV di lobi langsung berganti sendiri tanpa perlu teknisi membawa mouse atau merestart komputer TV.
+
+Dan sub-fitur kelima adalah Integrasi Jadwal Shalat Digital Presisi Makassar berbasis hisab astronomi Kementerian Agama. Sistem menampilkan pengingat waktu shalat secara akurat dan membisukan suara video selama 10 menit saat waktu adzan tiba, serta fitur jam kerja hemat daya yang otomatis menonaktifkan video berat di luar jam dinas kantor.</div>
+    </div>
+    
+    </div>
+    
+
+    <div class="slide-card" id="slide-4">
+      <div class="slide-header">
+        <span class="slide-header-badge">Slide 5 dari 6</span>
+        <span class="slide-header-file">05-linktree-tautan-kegiatan.md</span>
+      </div>
+      <div class="slide-body">
+        <h1 class="slide-h1">Direktori Layanan Satu Pintu Linktree Kegiatan Diklat</h1>
+<h2 class="slide-h2">Transformasi Akses Informasi Pelatihan Terpadu (`/admin/linktrees`)</h2>
+<ul class="mainlist">
+<li><strong>Latar Belakang &amp; Masalah Operasional:</strong></li>
+<ul class="sublist">
+<li>Menghilangkan fragmentasi tautan penting di grup WhatsApp peserta (link registrasi, materi narasumber, absensi digital harian, link video conference, dan evaluasi akhir yang sering tenggelam).</li>
+<li>Mengeliminasi ketergantungan pada layanan SaaS pihak ketiga berbayar (seperti Linktree Pro/Bitly) dengan membangun solusi mandiri (<em>100% self-hosted</em>) pada domain resmi instansi <code>sidaengpumakassar.com/link-kegiatan/{slug}</code>.</li>
+</ul>
+<li><strong>Tabel Manajemen &amp; Direktori Pelatihan Terpusat:</strong></li>
+<ul class="sublist">
+<li>Pengelolaan direktori kegiatan kedinasan dengan status penayangan (<em>Semua</em>, <em>Terbit</em>, <em>Draf</em>), pencarian nama diklat, dan generator slug otomatis yang ramah dipindai via kode QR pada <em>standing banner</em> kelas.</li>
+</ul>
+<li><strong>Engine Komponen Dinamis &amp; Kustomisasi Identitas Resmi PU:</strong></li>
+<ul class="sublist">
+<li><strong>Preset Warna Kedinasan:</strong> Navy PU (#1E3A8A), Amber PU (#D97706), Biru Bahari (#0284C7), serta pemilih HEX kustom yang menyelaraskan aksen bingkai, tombol, dan ring logo instansi.</li>
+<li><strong>Dynamic Block Builder:</strong> Pengelola bebas menyusun kombinasi <strong>Tombol Tautan</strong> (dilengkapi 11 pilihan ikon aksi seperti Berkas, Form, Kalender, Zoom/Meeting, WhatsApp), <strong>Pembatas Kategori (<em>Divider</em>)</strong> untuk memisahkan bab materi, serta <strong>Kotak Maklumat (<em>Notice Block</em>)</strong> untuk petunjuk teknis panitia.</li>
+</ul>
+<li><strong>Penjadwalan Bersyarat Cerdas (<em>Smart Conditional Badges</em>):</strong></li>
+<ul class="sublist">
+<li>Tautan absensi atau evaluasi dapat dijadwalkan tanggal dan jam aktifnya. Sebelum jadwal dibuka, tombol secara otomatis memunculkan lencana <strong>&quot;Segera Tersedia&quot;</strong> dan terkunci, mencegah kecurangan presensi tanpa perlu panitia begadang mengedit halaman manual.</li>
+</ul>
+<li><strong>Live Smartphone Preview &amp; Saluran Bantuan Panitia (<em>Helpdesk</em>):</strong></li>
+<ul class="sublist">
+<li>Simulasi layar ponsel di sisi kanan formulir admin yang langsung merender perubahan secara seketika (<em>real-time WYSIWYG</em>).</li>
+<li>Integrasi blok narahubung panitia (<em>Informasi &amp; Helpdesk PIC</em>) di bagian bawah halaman untuk menjembatani kendala teknis peserta ke WhatsApp dan email resmi.</li>
+</ul>
+</ul>
+<h2 class="slide-h2">Dokumentasi Tampilan &amp; Output Sub-Fitur Faktual</h2>
+<div class="img-grid">
+<div class="img-card"><div class="img-box"><a href="screenshots/05-admin-linktree-list.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/05-admin-linktree-list.png" alt="Tabel Manajemen Direktori Linktree Kegiatan" loading="lazy"></a><span class="img-caption">Tabel Manajemen Direktori Linktree Kegiatan</span></div>
+<p class="subcaption">Sub-Fitur 1: Panel kendali kurasi direktori `/admin/linktrees` dengan status terbit/draf, slug URL otomatis, dan tanggal pelaksanaan diklat</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/05-admin-linktree-create-builder.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/05-admin-linktree-create-builder.png" alt="Panel Builder Dinamis dan Live Phone Preview" loading="lazy"></a><span class="img-caption">Panel Builder Dinamis dan Live Phone Preview</span></div>
+<p class="subcaption">Sub-Fitur 2 &amp; 3: Antarmuka pembangun tautan `/admin/linktrees/create` dengan selektor palet warna PU, penambahan blok dinamis, pengatur urutan tombol, dan simulasi pratinjau ponsel cerdas</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/05-public-linktree-single-pelatihan.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/05-public-linktree-single-pelatihan.png" alt="Output Halaman Tunggal Pelatihan Pemeriksaan Kerusakan Bangunan Gedung" loading="lazy"></a><span class="img-caption">Output Halaman Tunggal Pelatihan Pemeriksaan Kerusakan Bangunan Gedung</span></div>
+<p class="subcaption">Sub-Fitur 4 &amp; 5: Output nyata halaman mandiri peserta di `/link-kegiatan/pelatihan-pemeriksaan-kerusakan-bangunan-gedung` yang diakses via ponsel: identitas Balai, lencana jadwal 20–28 Oktober 2026, tombol aktif vs lencana &quot;Segera Tersedia&quot;, serta kontak helpdesk PIC panitia</p></div>
+</div>
+      </div>
+      
+    <div class="notes-section">
+      <div class="notes-header">🎤 Catatan Presenter (Naskah Kedinasan)</div>
+      <div class="notes-content">Bapak, Ibu, dan teman-teman sekalian yang saya hormati, fitur spesifik ketiga yang saya rancang dan bangun secara penuh adalah modul Direktori Tautan Kegiatan Terpadu atau Linktree Kedinasan.
+
+Dalam penyelenggaraan pelatihan teknis di Balai, kita sering mengamati masalah klasik di lapangan: peserta pelatihan sering kali kebingungan mencari tautan penting karena tautan registrasi, modul materi, link Zoom, presensi harian, dan kuesioner evaluasi tersebar terpisah-pisah di percakapan grup WhatsApp. Akibatnya, panitia harus melayani pertanyaan berulang setiap hari. Di sisi lain, instansi pemerintah tidak semestinya bergantung pada layanan komersial pihak ketiga seperti Linktree berbayar.
+
+Untuk menyelesaikan persoalan ini secara tuntas dan mandiri, saya membangun fitur Linktree internal yang terintegrasi langsung di sistem SiDAENG:
+
+Sub-fitur pertama adalah Manajemen Direktori Pelatihan di panel admin. Setiap kegiatan diklat memiliki slug alamat web singkat dan resmi, yang sangat praktis dicetak menjadi kode QR pada standing banner pintu masuk kelas maupun disematkan di bio media sosial Balai.
+
+Sub-fitur kedua adalah Dynamic Component Builder dengan Kustomisasi Identitas PU. Pengelola tidak hanya bisa menambahkan tombol link biasa, tetapi juga dapat menyusun blok pembatas antar-kategori materi, menambahkan kotak catatan maklumat panitia, memilih dari sebelas ragam ikon penjelas, serta memilih palet warna khas Kementerian Pekerjaan Umum—seperti Navy PU dan Amber PU—yang otomatis diaplikasikan pada tombol dan ring logo instansi.
+
+Sub-fitur ketiga yang sangat strategis adalah Penjadwalan Bersyarat Cerdas atau Smart Auto-Schedule. Panitia dapat mengatur tanggal dan jam tayang presensi maupun evaluasi. Seperti yang dapat Bapak/Ibu lihat pada bukti tangkapan layar output nyata di sebelah kanan—yaitu pada Pelatihan Pemeriksaan Kerusakan Bangunan Gedung periode 20 hingga 28 Oktober 2026—tautan yang belum dibuka secara otomatis diberi lencana &#x27;Segera Tersedia&#x27; dan terkunci dari akses peserta. Hal ini menjaga integritas kedisiplinan absensi tanpa membebani panitia untuk mengedit link secara manual di luar jam kerja.
+
+Dan yang terakhir, di bagian bawah halaman terdapat kotak Informasi dan Narahubung terintegrasi ke WhatsApp dan email PIC panitia. Halaman ini sangat ringan, responsif, dan hemat kuota internet ketika dibuka di peramban ponsel peserta. Inilah wujud nyata digitalisasi layanan pelatihan yang mandiri, rapi, dan profesional di Balai kita.
+
+Demikian capaian utama pengembangan modul-modul fungsional portal SiDAENG pada periode ini. Selanjutnya, perkenankan saya melaporkan pelaksanaan penugasan khusus dan kontribusi strategis dalam penguatan infrastruktur server serta dukungan ekosistem digital kedinasan Balai.</div>
+    </div>
+    
+    </div>
+    
+
+    <div class="slide-card" id="slide-5">
+      <div class="slide-header">
+        <span class="slide-header-badge">Slide 6 dari 6</span>
+        <span class="slide-header-file">06-penugasan-khusus-infrastruktur-server.md</span>
+      </div>
+      <div class="slide-body">
+        <h1 class="slide-h1">Penugasan Khusus: Infrastruktur Server &amp; Dukungan Ekosistem Digital Balai</h1>
+<h2 class="slide-h2">Penguatan Komputasi Cloud VPS &amp; Peladen On-Premise, Pengawalan Sistem PINISI, dan Fasilitasi Operasional Kedinasan</h2>
+<p class="slide-p">Sebagai wujud kontribusi komprehensif terhadap ekosistem digital kedinasan di samping pengembangan modul utama web SiDAENG, saya turut diperbantukan dalam penugasan khusus strategis untuk memperkuat keandalan infrastruktur komputasi, menjamin integritas data sistem informasi, serta memfasilitasi agenda operasional di lingkungan Balai Pengembangan Kompetensi PU Wilayah VIII Makassar:</p>
+<h3 class="slide-h3">1. Penguatan Infrastruktur Server (Cloud VPS &amp; Peladen On-Premise Balai)</h3>
+<ul class="mainlist">
+<li><strong>Pengadaan &amp; Alokasi Cloud VPS Mandiri:</strong> Menyiapkan 2 (dua) unit Cloud VPS terpisah melalui Domainesia dengan konfigurasi perangkat keras identik dan akses jarak jauh terenkripsi (Termius):</li>
+<ul class="sublist">
+<li><strong>Proyek PINISI:</strong> 2 Core vCPU, 2 GB High-Speed RAM, 30 GB SSD Storage (Ubuntu Server LTS, aaPanel LEMP Stack).</li>
+<li><strong>Proyek SiArsip:</strong> 2 Core vCPU, 2 GB High-Speed RAM, 30 GB SSD Storage (Ubuntu Server LTS, aaPanel LEMP Stack).</li>
+</ul>
+<li><strong>Justifikasi Teknis Pemisahan Server (Isolasi Beban dari SiDAENG):</strong></li>
+<ul class="sublist">
+<li><strong>Keterbatasan Kapasitas Server SiDAENG Eksisting:</strong> Server SiDAENG saat ini dialokasikan khusus untuk menangani beban operasional web portal utama, <em>streaming signage</em> video resolusi tinggi, dan tautan kegiatan. Alokasi sumber daya perangkat keras server SiDAENG saat ini <strong>belum mencukupi dan belum memenuhi standar beban agregat</strong> untuk menampung multi-aplikasi monolitik kedinasan secara bersamaan.</li>
+<li><strong>Mitigasi <em>Resource Contention</em> &amp; <em>Out-Of-Memory (OOM)</em>:</strong> Proyek PINISI melayani transaksi data pelatihan intensif, sedangkan SiArsip mengelola repositori berkas digital kearsipan. Menggabungkan kedua sistem ke server yang sama dengan SiDAENG berisiko tinggi memicu perebutan memori/CPU, lonjakan latensi (<em>latency spikes</em>), hingga potensi <em>crash</em> sistem akibat <em>Linux OOM Killer</em>.</li>
+<li><strong>Pencegahan <em>Single Point of Failure (SPOF)</em>:</strong> Dengan strategi isolasi beban (<em>workload isolation</em>), kegagalan atau lonjakan beban pada salah satu aplikasi tidak akan mengganggu ketersediaan layanan pada portal utama SiDAENG maupun layanan publik lainnya.</li>
+</ul>
+<li><strong>Deployment Aplikasi Web Pajokka di Server SiDAENG:</strong> Melakukan konfigurasi <em>virtual host</em> web server, alokasi <em>environment</em> PHP 8.4, manajemen sertifikat SSL, dan proses <em>deployment</em> sistem aplikasi <strong>PAJOKKA</strong> (<code>https://pajokka.sidaengpumakassar.com/</code>) langsung pada peladen server SiDAENG untuk mendukung layanan digitalisasi Balai.</li>
+<li><strong>Instalasi aaPanel PC Server Cadangan On-Premise:</strong> Melakukan instalasi control panel <strong>aaPanel</strong> pada unit PC Server cadangan kedua di ruang server kantor Balai sebagai persiapan migrasi sistem ke lingkungan Linux Ubuntu guna mendukung pencadangan data lokal dan lingkungan <em>staging</em> internal (07 Oktober 2026).</li>
+</ul>
+<h3 class="slide-h3">2. Pengawalan Teknis &amp; Integritas Data Sistem Informasi Balai</h3>
+<ul class="mainlist">
+<li><strong>Sistem Informasi Pelatihan PINISI:</strong></li>
+<ul class="sublist">
+<li><strong>Pendampingan On-Site Penyelenggara &amp; Quality Assurance (QA) Lapangan:</strong> Turun langsung mendatangi seksi penyelenggara pelatihan untuk mendampingi pengoperasian sistem PINISI, menyelesaikan kendala teknis secara langsung di tempat (<em>troubleshooting on-site</em>), mengamati penerapan sistem secara nyata di lapangan, serta mencatat evaluasi fitur yang belum selaras dengan alur kerja riil sebagai bagian dari fungsi <em>Quality Assurance</em> (QA) dan penyempurnaan sistem berkelanjutan.</li>
+<li><strong>Tim IT &amp; Operator Demonstrator Soft Launching:</strong> Bertindak sebagai tim teknis dan operator demonstrator alur sistem pada agenda rapat <em>Soft Launching</em> Website PINISI, memaparkan alur navigasi fitur kepada pimpinan dan seluruh peserta rapat (25 September 2026).</li>
+</ul>
+</ul>
+<h3 class="slide-h3">3. Dukungan Sarana Prasarana &amp; Pelaksanaan *Live Event* Kedinasan (KLOP PU)</h3>
+<ul class="mainlist">
+<li><strong>Sub-Operator &amp; Navigator Visual Talkshow Kedinasan:</strong> Bertugas mendampingi operator utama sebagai navigator visual pada kegiatan <em>Talkshow SPAM Regional Mamminasata Mengalir</em> melalui platform streaming resmi KLOP PU, memantau keselarasan alur visual, pergantian tata letak layar, dan ketepatan penayangan materi presentasi sesuai <em>rundown</em> siaran (06 Oktober 2026).</li>
+<li><strong>Penyiapan Sarana Prasarana Teknis (Sarpras) Studio KLOP:</strong> Melakukan penataan instalasi perangkat keras audio-visual, pencahayaan, dan perkabelan untuk mendukung kelancaran produksi rekaman program <em>podcast</em> serta <em>live talkshow</em> edukasi ke-PU-an di Balai (30 September &amp; 02 Oktober 2026).</li>
+</ul>
+<hr class="slide-hr">
+<h2 class="slide-h2">Matriks Rekapitulasi Penugasan Khusus &amp; Kontribusi Strategis Balai</h2>
+<div class="table-wrapper"><table class="slide-table">
+<thead><tr><th>Bidang Fokus</th><th>Lingkup / Sistem Terkait</th><th>Uraian Aktivitas &amp; Konfigurasi Teknis</th><th>Output &amp; Dampak Nyata bagi Balai</th></tr></thead><tbody>
+<tr><td><strong>Infrastruktur Cloud</strong></td><td><strong>Cloud VPS Proyek PINISI &amp; SiArsip</strong></td><td>Pengadaan 2 unit VPS (2 Core vCPU, 2GB RAM, 30GB SSD), OS Linux Ubuntu Server LTS, instalasi aaPanel via Termius</td><td>Lingkungan komputasi mandiri dan terisolasi dari beban server web SiDAENG</td></tr>
+<tr><td><strong>Deployment Subdomain</strong></td><td><strong>Aplikasi PAJOKKA (<code>pajokka.sidaengpumakassar.com</code>)</strong></td><td>Konfigurasi virtual host server SiDAENG, environment PHP 8.4, SSL Cloudflare, dan deployment aplikasi</td><td>Layanan aplikasi PAJOKKA aktif dan dapat diakses publik dengan stabil</td></tr>
+<tr><td><strong>Infrastruktur On-Premise</strong></td><td><strong>PC Server Cadangan Ruang Server</strong></td><td>Instalasi control panel aaPanel pada unit PC Server cadangan kedua di ruang server Balai</td><td>Kesiapan peladen pencadangan data (<em>backup</em>) &amp; lingkungan <em>staging</em> internal Linux</td></tr>
+<tr><td><strong>Sistem Informasi Diklat</strong></td><td><strong>Sistem PINISI Bapekom VIII</strong></td><td>Pendampingan on-site seksi penyelenggara, troubleshooting langsung, observasi lapangan, evaluasi QA, &amp; demo soft launching</td><td>Pendampingan teknis intensif, mitigasi kendala operasional, &amp; peningkatan kualitas sistem (QA)</td></tr>
+<tr><td><strong>Operasional Event</strong></td><td><strong>Platform Streaming KLOP PU</strong></td><td>Sub-operator / navigator visual materi Talkshow SPAM Mamminasata &amp; penyiapan sarpras podcast</td><td>Kelancaran siaran langsung kedinasan &amp; diseminasi program infrastruktur air minum</td></tr>
+</tbody></table></div>
+<hr class="slide-hr">
+<h2 class="slide-h2">Bukti Dokumentasi &amp; Pelaksanaan Penugasan Lapangan</h2>
+<div class="img-grid">
+<div class="img-card"><div class="img-box"><a href="screenshots/06-aapanel-cloud-vps.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/06-aapanel-cloud-vps.png" alt="Kontrol Panel aaPanel Cloud VPS PINISI dan SiArsip" loading="lazy"></a><span class="img-caption">Kontrol Panel aaPanel Cloud VPS PINISI dan SiArsip</span></div>
+<p class="subcaption">Slot Dokumentasi 1: Tangkapan layar antarmuka kontrol panel aaPanel pada Cloud VPS Ubuntu: alokasi 2 Core CPU, 2GB RAM, 30GB SSD, konfigurasi LEMP stack, dan pemantauan beban sistem</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/06-aapanel-server-cadangan-lokal.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/06-aapanel-server-cadangan-lokal.png" alt="Kontrol Panel aaPanel Server Cadangan Ruang Server Balai" loading="lazy"></a><span class="img-caption">Kontrol Panel aaPanel Server Cadangan Ruang Server Balai</span></div>
+<p class="subcaption">Slot Dokumentasi 2: Tangkapan layar antarmuka kontrol panel aaPanel pada unit PC Server cadangan Linux di ruang server Balai Bapekom PU Wilayah VIII Makassar</p></div>
+<div class="img-card"><div class="img-box"><a href="screenshots/06-ruang-server-dan-jaringan-fisik.png" target="_blank" rel="noopener" title="Klik untuk membuka gambar ukuran penuh"><img src="screenshots/06-ruang-server-dan-jaringan-fisik.png" alt="Dokumentasi Fisik Penataan &amp; Pengkabelan Server di Ruang Server Balai" loading="lazy"></a><span class="img-caption">Dokumentasi Fisik Penataan &amp; Pengkabelan Server di Ruang Server Balai</span></div>
+<p class="subcaption">Slot Dokumentasi 3: Foto dokumentasi fisik perangkat PC server cadangan di ruang server Balai, instalasi OS Linux dan aaPanel bersama tim IT, serta dukungan teknis operasional Balai</p></div>
+</div>
+      </div>
+      
+    <div class="notes-section">
+      <div class="notes-header">🎤 Catatan Presenter (Naskah Kedinasan)</div>
+      <div class="notes-content">Bapak, Ibu, dan teman-teman sekalian yang saya hormati, sebagai penutup pemaparan laporan kemajuan magang periode kedua ini, perkenankan saya menyampaikan penugasan khusus dan kontribusi strategis yang saya laksanakan untuk mendukung kelancaran ekosistem teknologi informasi dan operasional di Balai Pengembangan Kompetensi PU Wilayah VIII Makassar.
+
+Penugasan ini mencakup tiga bidang fokus utama: pertama penguatan infrastruktur komputasi server, kedua pendampingan teknis sistem informasi kedinasan, dan ketiga dukungan operasional sarana siaran kedinasan.
+
+Bidang fokus pertama adalah infrastruktur server. Untuk menjamin keandalan sistem PINISI dan SiArsip, saya menyiapkan dua unit Cloud VPS mandiri dengan spesifikasi masing-masing 2 Core vCPU, RAM 2 Gigabyte, dan penyimpanan 30 Gigabyte SSD berbasis Linux Ubuntu Server dan control panel aaPanel. 
+Mengapa kedua sistem ini tidak digabung ke dalam server portal SiDAENG? Pertimbangan utamanya adalah kapasitas dan keandalan. Server SiDAENG saat ini difokuskan untuk menangani trafik web portal utama, tayangan streaming TV digital signage, dan tautan kegiatan. Kapasitas perangkat kerasnya belum memadai untuk menampung multi-aplikasi monolitik sekaligus. Jika dipaksakan bergabung, risiko perebutan sumber daya memori dan crash akibat kehabisan memori (Out-Of-Memory) sangat besar. Dengan isolasi beban kerja pada Cloud VPS mandiri, kita mengeliminasi Single Point of Failure sehingga stabilitas seluruh sistem terjamin.
+Selain penyiapan Cloud VPS, pada server SiDAENG saya juga melakukan konfigurasi virtual host dan mendeploy aplikasi web PAJOKKA pada subdomain resmi pajokka.sidaengpumakassar.com dengan lingkungan PHP 8.4 dan proteksi SSL. Di ranah peladen on-premise kantor Balai, saya juga menginstalasi kontrol panel aaPanel pada PC server cadangan di ruang server untuk memfasilitasi pencadangan data lokal dan lingkungan staging internal.
+
+Bidang fokus kedua adalah pengawalan teknis sistem informasi Balai. Pada sistem PINISI, peran saya tidak hanya di balik meja; saya sering terjun langsung mendatangi rekan-rekan seksi penyelenggara pelatihan untuk mendampingi penggunaan sistem secara langsung dan menyelesaikan kendala teknis saat itu juga (troubleshooting on-site). Saya mengamati bagaimana sistem ini diterapkan secara nyata di lapangan oleh penyelenggara, lalu mencatat seluruh evaluasi apabila ditemukan alur atau fitur yang belum sesuai dengan kebutuhan kerja lapangan, yang kami dokumentasikan sebagai fungsi Quality Assurance (QA) demi penyempurnaan sistem yang berkelanjutan. Selain itu, saya juga dipercaya bertindak sebagai tim IT dan operator demonstrator alur fitur pada rapat soft launching website PINISI.
+
+Bidang fokus ketiga adalah dukungan sarana prasarana dan siaran langsung kedinasan. Saya bertugas sebagai sub-operator dan navigator visual materi presentasi pada siaran Talkshow SPAM Regional Mamminasata Mengalir melalui platform KLOP PU, serta membantu penyiapan sarana audio-visual untuk produksi rekaman podcast edukasi kedinasan di Balai.
+
+Seluruh rekapitulasi penugasan ini telah terangkum secara sistematis pada tabel matriks di hadapan Bapak/Ibu sekalian, didukung dokumentasi konfigurasi sistem dan kegiatan lapangan.
+
+Demikian seluruh rangkaian laporan kemajuan magang periode kedua, baik pengembangan fitur modul utama CMS SiDAENG maupun penugasan khusus penguatan infrastruktur dan sistem kedinasan Balai. Terima kasih yang sebesar-besarnya atas perhatian, arahan, dan dukungan Bapak, Ibu, dan teman-teman sekalian. Waktu selanjutnya saya kembalikan kepada forum untuk sesi diskusi dan tanya jawab.</div>
+    </div>
+    
+    </div>
+    
+  </div>
+
+  <p class="keyboard-hint">Navigasi keyboard aktif: Tekan tombol panah ◀ [Kiri] dan ▶ [Kanan] untuk berpindah slide.</p>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide-card');
+  const tabs = document.querySelectorAll('.tab-btn');
+  const total = slides.length;
+
+  function showSlide(idx) {
+    if (idx < 0) idx = 0;
+    if (idx >= total) idx = total - 1;
+    currentSlide = idx;
+
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+
+    document.getElementById('slideCounter').textContent = `Slide ${idx + 1} dari ${total}`;
+    document.getElementById('prevBtn').disabled = (idx === 0);
+    document.getElementById('nextBtn').disabled = (idx === total - 1);
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextSlide() { showSlide(currentSlide + 1); }
+  function prevSlide() { showSlide(currentSlide - 1); }
+
+  function toggleNotes() {
+    const notes = document.querySelectorAll('.notes-section');
+    notes.forEach(n => {
+      n.style.display = (n.style.display === 'none') ? 'block' : 'none';
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+  });
+
+  if (window.location.hash) {
+    const targetIdx = parseInt(window.location.hash.replace('#slide-', ''));
+    if (!isNaN(targetIdx)) showSlide(targetIdx);
+  }
+</script>
+</body>
+</html>
