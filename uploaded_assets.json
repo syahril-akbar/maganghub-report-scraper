@@ -1,0 +1,82 @@
+{
+  "login": {
+    "mediaId": "MAHXrOrpvPQ",
+    "alt": "Gerbang /login Terpadu",
+    "file": "00-admin-login.png"
+  },
+  "dashboard": {
+    "mediaId": "MAHXrGDOUWw",
+    "alt": "Dashboard Utama /admin",
+    "file": "01-admin-dashboard.png"
+  },
+  "roles_matrix": {
+    "mediaId": "MAHXrLeaGII",
+    "alt": "Matriks 4 Peran RBAC",
+    "file": "01-admin-users-roles-matrix.png"
+  },
+  "role_assign": {
+    "mediaId": "MAHXrI89NnM",
+    "alt": "Form Penetapan Peran",
+    "file": "01-admin-users-create-role-assign.png"
+  },
+  "tv_public": {
+    "mediaId": "MAHXrGy0IQ8",
+    "alt": "Tampilan Siaran Live Display Lobi",
+    "file": "tv-media-public.png"
+  },
+  "linktree_list": {
+    "mediaId": "MAHXrBaHtJA",
+    "alt": "Panel Direktori Diklat",
+    "file": "05-admin-linktree-list.png"
+  },
+  "linktree_builder": {
+    "mediaId": "MAHXrJynBhU",
+    "alt": "Dynamic Component Builder",
+    "file": "05-admin-linktree-create-builder.png"
+  },
+  "linktree_mobile": {
+    "mediaId": "MAHXrCwpsmQ",
+    "alt": "Output Mobile Smartphone Peserta",
+    "file": "05-public-linktree-single-pelatihan.png"
+  },
+  "vps_cloud": {
+    "mediaId": "MAHXrN5oiqg",
+    "alt": "Cloud VPS PINISI & SiArsip",
+    "file": "06-aapanel-cloud-vps.png"
+  },
+  "server_cadangan": {
+    "mediaId": "MAHXrOzhD8I",
+    "alt": "PC Server Cadangan Staging",
+    "file": "06-aapanel-server-cadangan-lokal.png"
+  },
+  "server_fisik": {
+    "mediaId": "MAHXrHG3pFk",
+    "alt": "Ruang Server & Jaringan Fisik",
+    "file": "06-ruang-server-dan-jaringan-fisik.png"
+  },
+  "articles_list": {
+    "mediaId": "MAHXrCDFiVo",
+    "alt": "Tabel Manajemen Postingan",
+    "file": "02-admin-articles-list.png"
+  },
+  "articles_form": {
+    "mediaId": "MAHXrKe3apE",
+    "alt": "Form Penarik IG & Phone Preview",
+    "file": "03-admin-articles-create-form.png"
+  },
+  "feed_public": {
+    "mediaId": "MAHXrKCT0O4",
+    "alt": "Feed Publik 3-Kolom SiDAENG",
+    "file": "feed-instagram-public.png"
+  },
+  "tv_config": {
+    "mediaId": "MAHXrP-ix00",
+    "alt": "Konfigurasi Display TV Media",
+    "file": "04-admin-tv-media-config.png"
+  },
+  "tv_prayer": {
+    "mediaId": "MAHXrKBidKY",
+    "alt": "Jadwal Shalat & Smart Heartbeat",
+    "file": "04-admin-tv-media-prayer-schedule.png"
+  }
+}
